@@ -103,8 +103,8 @@ flowchart TD
 ### Garantia 2: nada sensível sem o gestor
 
 - **Onde está no código:**
-  - `esteira/workflow/nodes.py` — nós `verificar_sensiveis_node`, `aguardar_aprovacao_gestor_node` (linhas 512–555) e `processar_decisao_gestor_node` (linhas 559–590)
-  - `esteira/api/service.py` — `SqliteSessionService` (linha 79), `_encontrar_interrupt_pendente` (linhas 44–59) e `responder_pendencia` com `PendenciaConflitoError` / HTTP `409` (linhas 222–233)
+  - `esteira/workflow/nodes.py` — nós `verificar_sensiveis_node` (linhas 503–508), `aguardar_aprovacao_gestor_node` (linhas 512–555) e `processar_decisao_gestor_node` (linhas 559–587)
+  - `esteira/api/service.py` — `SqliteSessionService` (linha 79), `_encontrar_interrupt_pendente` (linhas 44–60) e `responder_pendencia` com `PendenciaConflitoError` / HTTP `409` (linhas 222–233)
 - **Trecho (`esteira/workflow/nodes.py`):**
   ```python
   @node
@@ -153,7 +153,7 @@ flowchart TD
 ### Garantia 4: os quatro sistemas em paralelo
 
 - **Onde está no código:**
-  - `esteira/workflow/grafo.py` — fan-out paralelo e `JoinNode` na admissão (`join_nao_sensiveis`, linhas 39 e 67–76; `join_sensiveis`, linhas 40 e 86–101) e no desligamento (`join_desligamento`, linhas 41 e 105–116)
+  - `esteira/workflow/grafo.py` — fan-out paralelo e `JoinNode` na admissão (`join_nao_sensiveis`, linhas 39 e 67–80; `join_sensiveis`, linhas 40 e 87–104) e no desligamento (`join_desligamento`, linhas 41 e 106–116)
   - `esteira/sistemas_client.py` — chamadas I/O 100% assíncronas com `httpx.AsyncClient`
 - **Trecho (`esteira/workflow/grafo.py`):**
   ```python
@@ -178,9 +178,9 @@ flowchart TD
 ### Garantia 5: desligamento não deixa sobra
 
 - **Onde está no código:**
-  - `esteira/politica.py` — `listar_universo_politica` (linhas 72–89)
-  - `esteira/workflow/nodes.py` — `preparar_desligamento_node` (linhas 642–660) e nós paralelos `rev_email_node`, `rev_github_node`, `rev_chat_node`, `rev_nuvem_node` com `retry_config=RETRY_SISTEMAS` (linhas 664–702)
-  - `esteira/sistemas_client.py` — `revogar_email`, `revogar_github`, `revogar_chat` e `revogar_nuvem` (linhas 407–605)
+  - `esteira/politica.py` — `listar_universo_politica` (linhas 72–92)
+  - `esteira/workflow/nodes.py` — `preparar_desligamento_node` (linhas 642–664) e nós paralelos `rev_email_node`, `rev_github_node`, `rev_chat_node`, `rev_nuvem_node` com `retry_config=RETRY_SISTEMAS` (linhas 667–702)
+  - `esteira/sistemas_client.py` — `revogar_email`, `revogar_github`, `revogar_chat` e `revogar_nuvem` (linhas 407–609)
 - **Trecho (`esteira/sistemas_client.py`):**
   ```python
   async def revogar_nuvem(pedido_id: str, email: str, ...) -> list[str]:
